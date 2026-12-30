@@ -1,0 +1,20 @@
+name: Attach verified Unity Client 2.6.0 JAR
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  attach:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: v2.6.0
+          persist-credentials: false
+      - name: Verify and attach the published JAR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          jar='downloads/unity-client-2.6.0+1.21.11.jar'
+          echo "379a8889849bb94b24f5602d77b13f0b2c0c28bed59e65e0254c77a7f419836e  $jar" | sha256sum -c -
+          gh release upload v2.6.0 "$jar" --repo "$GITHUB_REPOSITORY"
