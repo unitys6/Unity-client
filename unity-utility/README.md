@@ -84,6 +84,8 @@ The key can be changed on the module's page.
 
 ### Configs
 
+**Online** fetches a read-only list of official HUD presets from unitys.pages.dev when clicked. Performance shows FPS and ping. Equipment shows armor and active effects. Quiet HUD hides those four widgets. Review the changes, choose Apply, then use Go back at the bottom to undo. No files, player names, UUIDs or server details are sent. Cloudflare receives your IP address as part of the request. Local imports and exports are separate.
+
 The Configs page saves everything as it is now under a name, and loads it again with one click. A config doesn't change by itself afterwards: press the disk beside it to save over it.
 
 - **Ready to go:** Base Finding, PvP, Looks, Most FPS, Streamer and Start fresh. They only change what they're about, the rest stays yours.

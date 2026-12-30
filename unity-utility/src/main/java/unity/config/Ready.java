@@ -77,7 +77,7 @@ public enum Ready {
         set(false, BaseMode.finders());
     }
 
-    private static void set(boolean on, List<String> ids) {
+    static void set(boolean on, List<String> ids) {
         for (String id : ids) {
             Module module = UnityClient.get().modules.byId(id);
             if (module != null) module.setEnabled(on);

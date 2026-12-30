@@ -8,6 +8,8 @@ import unity.UnityClient;
 import unity.config.Configs;
 import unity.config.ProfileKind;
 import unity.config.Ready;
+import unity.config.OnlinePreset;
+import java.util.concurrent.CompletableFuture;
 import unity.core.NotificationManager.Type;
 import unity.gui.components.Ui;
 import unity.gui.themes.Theme;
@@ -23,6 +25,7 @@ public final class ConfigsPage extends Page {
     private final Set<ProfileKind> wanted = EnumSet.allOf(ProfileKind.class);
     private List<Configs.Entry> list = List.of();
     private long read;
+    private CompletableFuture<List<OnlinePreset>> online;
 
     public ConfigsPage() {
         super("Configs", "save", "configs");
@@ -50,12 +53,35 @@ public final class ConfigsPage extends Page {
             read = System.currentTimeMillis();
         }
         float top = y;
-        top += caption(ui, "Ready to go", x, top);
+        if (ui.button("configs/online", online == null ? "Online" : "Back", x + w - 62, top, 62, 16))
+            online = online == null ? OnlinePreset.fetch() : null;
+        top += caption(ui, online == null ? "Ready to go" : "Official HUD presets", x, top) + 3;
         int across = w > 420 ? 3 : 2;
-        Ready[] ready = Ready.values();
         float cw = (w - GAP * (across - 1)) / across;
-        for (int i = 0; i < ready.length; i++) ready(ui, ready[i], x + i % across * (cw + GAP), top + i / across * (CARD + GAP), cw);
-        top += (ready.length + across - 1) / across * (CARD + GAP) + 5;
+        if (online == null) {
+            Ready[] ready = Ready.values();
+            for (int i = 0; i < ready.length; i++) ready(ui, ready[i], x + i % across * (cw + GAP), top + i / across * (CARD + GAP), cw);
+            top += (ready.length + across - 1) / across * (CARD + GAP) + 5;
+        } else {
+            boolean finished = online.isDone();
+            boolean failed = finished && online.isCompletedExceptionally();
+            var items = !finished || failed ? List.<OnlinePreset>of() : online.getNow(List.of());
+            if (items.isEmpty()) ui.label(Face.REGULAR, 8, failed ? "Unavailable. Go back to retry." :
+                online.isDone() ? "No presets available" : "Loading presets…", x, top + 10, Theme.text2());
+            for (int i = 0; i < items.size(); i++) {
+                var item = items.get(i);
+                float left = x + i % across * (cw + GAP), row = top + i / across * (CARD + GAP);
+                String id = "configs/online/" + item.name();
+                boolean clicked = ui.click(id, left, row, cw, CARD);
+                ui.entry(id, false, left, row, cw, CARD);
+                ui.c.icon(item.icon, left + 14, row + 13, 10, Theme.accent2());
+                ui.label(Face.SEMIBOLD, 9, item.title, left + 25, row + 13, Theme.text());
+                ui.c.wrapped(Face.REGULAR, 7.2f, item.about, left + 8, row + 22, cw - 14, 9, Theme.text2());
+                if (clicked) ui.confirm("Apply " + item.title + "?", item.about, "Apply", false,
+                    () -> report(item.apply(), item.title + " applied", "Go back restores your previous setup"));
+            }
+            top += Math.max(1, (items.size() + across - 1) / across) * (CARD + GAP) + 5;
+        }
 
         ui.label(Face.SEMIBOLD, 8, "Yours", x, top + 9, Theme.text2());
         float bx = x + w - 92;
