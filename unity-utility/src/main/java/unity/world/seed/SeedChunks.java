@@ -102,16 +102,34 @@ public final class SeedChunks {
     private final Map<Long, Made> made = new LinkedHashMap<>(1024, 0.75f, true);
     private final Map<Long, ProtoChunk> empty = new HashMap<>();
     private final boolean whole;
+    private final int mediumDiamond;
     /** What couldn't be put in, because it needs a server. */
     private final Map<String, Integer> failed = new TreeMap<>();
 
     /** @param whole whether every digit of the seed is known. Without the first few there's no telling where ores and plants go */
     public SeedChunks(SeedWorld world, boolean whole) {
+        this(world, whole, Lands.OreProfile.CURRENT);
+    }
+
+    SeedChunks(SeedWorld world, boolean whole, Lands.OreProfile profile) {
         this.world = world;
         this.whole = whole;
         containers = PalettedContainerFactory.create(world.registries);
         structures = new Structures();
         features = FeatureSorter.buildFeaturesPerStep(List.copyOf(world.generator.getBiomeSource().possibleBiomes()), b -> world.generator.getBiomeGenerationSettings(b).features(), true);
+        int ores = GenerationStep.Decoration.UNDERGROUND_ORES.ordinal();
+        int medium = -1;
+        if (profile == Lands.OreProfile.LEGACY && ores < features.size()) {
+            var registry = world.registries.lookupOrThrow(Registries.PLACED_FEATURE);
+            var list = features.get(ores).features();
+            for (int i = 0; i < list.size(); i++) {
+                if ("minecraft:ore_diamond_medium".equals(String.valueOf(registry.getKey(list.get(i))))) {
+                    medium = i;
+                    break;
+                }
+            }
+        }
+        mediumDiamond = medium;
         for (Structure s : world.registries.lookupOrThrow(Registries.STRUCTURE)) bySteps.computeIfAbsent(s.step().ordinal(), k -> new ArrayList<>()).add(s);
     }
 
@@ -278,7 +296,13 @@ public final class SeedChunks {
                 if (step < all.size()) for (Holder<PlacedFeature> f : all.get(step)) which.add(data.indexMapping().applyAsInt(f.value()));
             }
             for (int f : which) {
-                dice.setFeatureSeed(decoration, f, step);
+                // 1.20.1 omitted the medium diamond pass. Later placements use the preceding seed index.
+                int index = f;
+                if (mediumDiamond >= 0 && step == GenerationStep.Decoration.UNDERGROUND_ORES.ordinal()) {
+                    if (f == mediumDiamond) continue;
+                    if (f > mediumDiamond) index--;
+                }
+                dice.setFeatureSeed(decoration, index, step);
                 PlacedFeature feature = data.features().get(f);
                 try {
                     feature.placeWithBiomeCheck(level, world.generator, dice, corner);

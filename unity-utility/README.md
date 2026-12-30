@@ -160,6 +160,8 @@ Pearl Finder marks pearls that stay in place and aren't yours. New Chunks tells 
 
 On a vanilla 1.21.11 world where you have permission, enter the full world seed in **Exploration → Seed Finder → Seed**. Turn on Seed Finder, **World → Seed Compare** and **World → Ore Sim**. Wait for Seed Compare to check at least six chunks. Diamond is selected initially.
 
+In **World → Seed Compare → World Generation Version**, choose **Current** (1.21.11, default) or **Legacy** (experimental 1.20.1 ore placement). Legacy skips the medium diamond pass and adjusts the random seed index for later underground ore features. Terrain, caves and biomes still use 1.21.11. Switching profiles restarts comparisons. Use the setting for the chunks you are checking, as different areas can have different generation histories.
+
 Select diamond, emerald, gold, iron, redstone, lapis, copper, coal, quartz or ancient debris. Gold includes Nether gold. The range defaults to 32 blocks and can be set from 8 to 64. Colored outlines mark up to 128 nearby predicted locations in loaded chunks.
 
 These estimates reflect original world generation. Mining, replaced blocks, custom terrain and version changes can make them inaccurate. The End has no ore predictions.

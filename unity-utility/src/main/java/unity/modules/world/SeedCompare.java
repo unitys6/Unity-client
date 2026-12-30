@@ -38,6 +38,9 @@ public final class SeedCompare extends Module {
     private static final int SAMPLE = 24, WRONG = 18, SURE = 6;
     private static final int PLACES = 80, FACES = 2500, LATER = 60, KNOWN = 6000;
 
+    private final ModeSetting<Lands.OreProfile> generation = add(new ModeSetting<>("World Generation Version",
+        "Current uses 1.21.11. Legacy estimates 1.20.1 ore placement on current terrain.", Lands.OreProfile.CURRENT));
+    private Lands.OreProfile profile = Lands.OreProfile.CURRENT;
     private final MultiSetting show = add(new MultiSetting("Show", "Dug: ground that's gone. Built: blocks the seed doesn't have.", List.of(DUG, BUILT), Set.of(DUG, BUILT)));
     private final BoolSetting under = add(new BoolSetting("Only underground", "On the surface explosions, animals and trees change things too.", true));
     private final NumberSetting least = add(new NumberSetting("Least blocks", "Smaller changes are left out. A single block says little: monsters and lava make those.", 6, 1, 100, 1, ""));
@@ -158,10 +161,11 @@ public final class SeedCompare extends Module {
             now = null;
             state = "other heights";
         }
-        if (Objects.equals(now, seed) && all == whole && in.equals(dimension)) return;
+        if (profile == generation.get() && Objects.equals(now, seed) && all == whole && in.equals(dimension)) return;
         boolean other = seed != null;
         seed = now;
         whole = all;
+        profile = generation.get();
         dimension = in;
         round++;
         wrong = false;
@@ -196,6 +200,7 @@ public final class SeedCompare extends Module {
         long own = seed;
         String in = dimension;
         boolean all = whole;
+        var selected = profile;
         WorldIntel world = UnityClient.get().world;
         UnityClient.get().workers.land(() -> {
             long began = System.nanoTime();
@@ -205,7 +210,7 @@ public final class SeedCompare extends Module {
             OreLayer layer = null;
             List<BlockPos> turns = new ArrayList<>();
             try {
-                BlockVolume land = Lands.chunk(own, in, all, sent.x, sent.z), now = sent.unpack();
+                BlockVolume land = Lands.chunk(own, in, all, sent.x, sent.z, selected), now = sent.unpack();
                 var mask = world.masking(now);
                 r = SeedDiff.compare(sent.x, sent.z, land, now, mask);
                 if (!r.foreign() && in.equals("overworld")) {

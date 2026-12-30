@@ -33,6 +33,7 @@ public final class UnityGameTest implements FabricClientGameTest {
                 m.resetSettings();
             }));
             switch (suite) {
+                case "terraincheck" -> TerrainCheck.run(d);
                 case "interface" -> InterfaceSuite.run(d);
                 case "dropdown" -> DropdownSuite.run(d);
                 case "stash" -> StashSuite.run(d);

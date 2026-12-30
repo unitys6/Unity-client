@@ -21,6 +21,8 @@ public final class Lands {
 
     private record Packed(int minY, int height, String[] palette, byte[] cells, int[] turned) {}
 
+    public enum OreProfile { CURRENT, LEGACY }
+
     private Lands() {}
 
     /** @param dimension {@code overworld}, {@code the_nether} or {@code the_end} */
@@ -37,13 +39,17 @@ public final class Lands {
 
     /** A chunk as the seed makes it. {@code whole}: see {@link SeedChunks#SeedChunks}. */
     public static BlockVolume chunk(long seed, String dimension, boolean whole, int x, int z) {
+        return chunk(seed, dimension, whole, x, z, OreProfile.CURRENT);
+    }
+
+    public static BlockVolume chunk(long seed, String dimension, boolean whole, int x, int z, OreProfile profile) {
         SeedWorld w = world(seed, dimension);
-        String key = dimension + whole, at = key + "/" + x + "/" + z;
+        String key = dimension + whole + profile, at = key + "/" + x + "/" + z;
         Packed p = DONE.get(at);
         if (p != null) return unpack(p);
         // One dimension at a time: what's kept of the others is of no use for now.
         CHUNKS.keySet().removeIf(k -> !k.equals(key));
-        BlockVolume v = ChunkCapture.of(x, z, w.height.getMinY(), CHUNKS.computeIfAbsent(key, k -> new SeedChunks(w, whole)).chunk(x, z)).unpack();
+        BlockVolume v = ChunkCapture.of(x, z, w.height.getMinY(), CHUNKS.computeIfAbsent(key, k -> new SeedChunks(w, whole, profile)).chunk(x, z)).unpack();
         DONE.put(at, pack(v));
         if (DONE.size() > KEPT) DONE.remove(DONE.keySet().iterator().next());
         return v;
