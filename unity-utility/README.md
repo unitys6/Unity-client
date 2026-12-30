@@ -8,7 +8,7 @@ This is a separate mod from Donut Util, with its own jar. ESP and similar featur
 ## Install
 
 1. Install [Fabric Loader](https://fabricmc.net/use/) 0.18 or newer for Minecraft 1.21.11. It needs Java 21, which Minecraft's launcher already includes.
-2. Put `unity-client-2.6.0+1.21.11.jar` in your `mods` folder. The Fabric API parts it needs are built in.
+2. Put `unity-client-2.6.1-beta.1+1.21.11.jar` in your `mods` folder. The Fabric API parts it needs are built in.
 
 ## The window
 
@@ -32,7 +32,7 @@ Two optional effects are in **Render**. **Focus View** keeps find labels away fr
 | Render: finding things | Arrows, Base Blocks, Block ESP, Chunk Borders, ESP, Hitbox, Lines Off, Logout Spots, NameTags, Player ESP, Storage ESP, Tracers, Trajectories, Waypoint Rendering |
 | Render: camera | Clear View, Farm Boost, Freecam, Freelook, Fullbright, View Model, Zoom |
 | Render: looks | Atmosphere, Aura, Block Highlight, Break Animation, Cape, China Hat, Colour Grading, Custom Crosshair, Custom Pearls, Custom Skins, Custom Sky, Custom Totems, Emotes, Enchantment Glint, Focus View, Glass Skin, Glide Trails, Glowing Outline, GUI Switch, Item Glow, Knives, Main Menu, Mirror Ground, Pet, Real Hands, Shockwave, Step Tiles, Totem Skin, Walk Style, Wings |
-| World | Amethyst Finder, Base Debug, Block Entity Debug, Bunny Debug, CaveMapper, Hole ESP, Light Debug, Netherite Finder, New Chunks, Pearl Finder, Seed Compare, Sound Debug, Spawner Highlight, Spawner Notifier, Sus Chunk, Terrain Anomaly Detector, World Alerts, World Finds |
+| World | Amethyst Finder, Base Debug, Block Entity Debug, Bunny Debug, CaveMapper, Hole ESP, Light Debug, Netherite Finder, New Chunks, Ore Sim, Pearl Finder, Seed Compare, Sound Debug, Spawner Highlight, Spawner Notifier, Sus Chunk, Terrain Anomaly Detector, World Alerts, World Finds |
 | Player | Armor HUD, Auto Armor, Auto Eat, Auto Fish, Auto Log, Auto Rockets, Auto Sort, AutoTool, Base Builder, Build Progress, Durability HUD, Effects, Encase, Inventory Manager, Inventory View, Item Preview, Online Players, Replenish, Spawner Protect, Speed Mine, Totem Counter |
 | Utility | Active Modules, Alert Sounds, Auto Reconnect, Block Inspector, Discord Alerts, Fake Stats, FPS, Hotkeys, Info Bar, Keystrokes, Name Hider, Picture (three of them), Ping, Portal Calculator, Screenshot Manager, View Status, Watermark, World Information |
 | Exploration | Activity Watch, Auto RTP, Base Book, Base Hunter, Base Mode, Breadcrumbs, Coordinates, Death Coordinates, DeepScan, Dig Down, Direction, Elytra Finder, Player Detection, Player Finder, Player Radar, Region Map, Seed Finder, Structure Locator, Trail Follower, Underground Map |
@@ -155,6 +155,14 @@ Both travel on foot, or with an elytra and rockets if you have them. They don't 
 
 ### Pearl Finder, New Chunks and Seed Finder
 Pearl Finder marks pearls that stay in place and aren't yours. New Chunks tells fresh ground from old where it can, and says nothing where it can't. Seed Finder needs about seven pyramids, temples, huts or igloos you've loaded; what it marks is calculated from the seed, and the biome still decides if it's there.
+
+### Ore Sim
+
+On a vanilla 1.21.11 world where you have permission, enter the full world seed in **Exploration → Seed Finder → Seed**. Turn on Seed Finder, **World → Seed Compare** and **World → Ore Sim**. Wait for Seed Compare to check at least six chunks. Diamond is selected initially.
+
+Select diamond, emerald, gold, iron, redstone, lapis, copper, coal, quartz or ancient debris. Gold includes Nether gold. The range defaults to 32 blocks and can be set from 8 to 64. Colored outlines mark up to 128 nearby predicted locations in loaded chunks.
+
+These estimates reflect original world generation. Mining, replaced blocks, custom terrain and version changes can make them inaccurate. The End has no ore predictions.
 
 ### Seed Compare and Structure Locator
 

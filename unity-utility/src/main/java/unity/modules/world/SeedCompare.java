@@ -22,6 +22,7 @@ import unity.world.WorldIntel;
 import unity.world.chunks.BlockVolume;
 import unity.world.chunks.ChunkCapture;
 import unity.world.seed.Lands;
+import unity.world.seed.OreLayer;
 import unity.world.seed.SeedDiff;
 import unity.world.seed.Shell;
 
@@ -74,6 +75,17 @@ public final class SeedCompare extends Module {
     private final List<int[]> told = new ArrayList<>();
     private List<Place> places = List.of();
     private List<Shape> near = List.of();
+    private final Map<Long, OreLayer> predictions = new LinkedHashMap<>();
+
+    boolean oreReady() {
+        return isEnabled() && whole && seed != null && !wrong && foreign.size() >= SURE
+            && foreign.stream().filter(f -> f).count() * 3 <= foreign.size();
+    }
+
+    OreLayer predictions(int x, int z) {
+        return predictions.get(ChunkPos.asLong(x, z));
+    }
+
     private Long seed;
     private String dimension = "", state = "";
     private boolean whole, busy, wrong, changed;
@@ -87,6 +99,7 @@ public final class SeedCompare extends Module {
         on(Events.ChunkUnload.class, e -> {
             long key = e.chunk().getPos().toLong();
             due.remove(key);
+            predictions.remove(key);
             sideways.remove(key);
         });
         on(Events.BlockChange.class, e -> {
@@ -156,6 +169,7 @@ public final class SeedCompare extends Module {
         foreign.clear();
         shapes.clear();
         debris.clear();
+        predictions.clear();
         sideways.clear();
         changed = true;
         if (other) UnityClient.get().world.unsettle();
@@ -188,6 +202,7 @@ public final class SeedCompare extends Module {
             SeedDiff.Result r = null;
             List<Shape> made = List.of();
             List<BlockPos> ores = List.of();
+            OreLayer layer = null;
             List<BlockPos> turns = new ArrayList<>();
             try {
                 BlockVolume land = Lands.chunk(own, in, all, sent.x, sent.z), now = sent.unpack();
@@ -198,6 +213,7 @@ public final class SeedCompare extends Module {
                         turns.add(new BlockPos(sent.x * 16 + (cell & 15), now.minY + (cell >> 8), sent.z * 16 + (cell >> 4 & 15)));
                 }
                 made = shapes(sent.x, sent.z, now, r);
+                if (all && !r.foreign() && !in.equals("the_end")) layer = OreLayer.extract(land);
                 if (all && in.equals("the_nether")) ores = debris(sent.x, sent.z, land);
             } catch (RuntimeException error) {
                 UnityClient.LOG.warn("Couldn't make chunk {} {} from the seed", sent.x, sent.z, error);
@@ -206,7 +222,8 @@ public final class SeedCompare extends Module {
             SeedDiff.Result result = r;
             List<Shape> out = made;
             List<BlockPos> pieces = ores;
-            mc.execute(() -> done(mine, sent.x, sent.z, result, out, pieces, turns, took));
+            OreLayer predicted = layer;
+            mc.execute(() -> done(mine, sent.x, sent.z, result, out, pieces, predicted, turns, took));
         });
     }
 
@@ -237,7 +254,7 @@ public final class SeedCompare extends Module {
         return out;
     }
 
-    private void done(int mine, int x, int z, SeedDiff.Result r, List<Shape> made, List<BlockPos> pieces, List<BlockPos> turns, long took) {
+    private void done(int mine, int x, int z, SeedDiff.Result r, List<Shape> made, List<BlockPos> pieces, OreLayer predicted, List<BlockPos> turns, long took) {
         busy = false;
         spent += took;
         // Pauses that leave the share of a core it was given.
@@ -251,6 +268,11 @@ public final class SeedCompare extends Module {
         if (wrong && !was) UnityClient.get().notifications.post(NotificationManager.Type.WARNING, "Seed Compare", "The land here isn't what the seed makes: an older version's, or other settings");
         UnityClient.get().world.settle(x, z, r);
         long key = ChunkPos.asLong(x, z);
+        if (predicted == null || !mc.level.hasChunk(x, z)) predictions.remove(key);
+        else {
+            predictions.put(key, predicted);
+            if (predictions.size() > 1024) predictions.remove(predictions.keySet().iterator().next());
+        }
         if (turns.isEmpty() || !mc.level.hasChunk(x, z)) sideways.remove(key);
         else sideways.put(key, turns);
         if (made.isEmpty()) shapes.remove(key);
@@ -421,6 +443,7 @@ public final class SeedCompare extends Module {
         due.clear();
         shapes.clear();
         debris.clear();
+        predictions.clear();
         sideways.clear();
         foreign.clear();
         told.clear();

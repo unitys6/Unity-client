@@ -23,7 +23,7 @@ final class DropdownSuite {
             d.game.getInput().resizeWindow(1280, 720);
             d.check("GUI Switch opens dropdown and inspector", () -> {
                 d.tell(() -> unity().options.clicks.set(true));
-                same(141, d.ask(() -> unity().modules.all().size()), "module count");
+                same(144, d.ask(() -> unity().modules.all().size()), "module count");
                 that(d.ask(() -> !d.module("gui-switch").bind.isSet()), "unexpected shortcut");
                 d.enable("focus-view");
                 d.open("render");

@@ -48,7 +48,7 @@ final class InterfaceSuite {
             d.game.getInput().resizeWindow(1280, 720);
             d.check("starts and registers every module", () -> {
                 that(d.ask(UnityClient::ready), "not ready");
-                same(141, d.ask(() -> unity().modules.all().size()), "modules");
+                same(144, d.ask(() -> unity().modules.all().size()), "modules");
                 for (unity.modules.Category c : unity.modules.Category.values()) if (c != unity.modules.Category.DIAGNOSTICS) that(d.ask(() -> !unity().modules.in(c).isEmpty()), c + " is empty");
                 d.tell(() -> {
                     for (Module m : unity().modules.all()) {
