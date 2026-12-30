@@ -4,7 +4,7 @@
 
 A Fabric mod for **Minecraft Java Edition 1.21.11** built with **Java 21**. Press **Right Shift** to open the ClickGUI.
 
-[Releases](https://github.com/unitys6/Unity-client-Public/releases) · [Source](unity-utility/src/) · [Installation and module guide](unity-utility/README.md) · [Changelog](unity-utility/CHANGELOG.md) · [License](LICENSE)
+[Official Discord server](https://discord.gg/KUkHRTR3X4) · [Releases](https://github.com/unitys6/Unity-client-Public/releases) · [Source](unity-utility/src/) · [Installation and module guide](unity-utility/README.md) · [Changelog](unity-utility/CHANGELOG.md) · [License](LICENSE)
 
 ## What you can do
 
