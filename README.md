@@ -2,11 +2,13 @@
 
 # Unity Client
 
+[![Total release downloads](https://img.shields.io/github/downloads/unitys6/Unity-client-Public/total?style=flat-square&label=total%20downloads&color=4895ef)](https://github.com/unitys6/Unity-client-Public/releases)
+
 Maintained by [@unitys6](https://github.com/unitys6)
 
 A Fabric mod for **Minecraft Java Edition 1.21.11** built with **Java 21**. Press **Right Shift** to open the ClickGUI.
 
-[Download JAR](https://raw.githubusercontent.com/unitys6/Unity-client-Public/v2.6.0/downloads/unity-client-2.6.0+1.21.11.jar) · [Official Discord server](https://discord.gg/KUkHRTR3X4) · [Releases](https://github.com/unitys6/Unity-client-Public/releases) · [Source](unity-utility/src/) · [Installation and module guide](unity-utility/README.md) · [Changelog](unity-utility/CHANGELOG.md) · [License](LICENSE)
+[Download JAR](https://github.com/unitys6/Unity-client-Public/releases/download/v2.6.0/unity-client-2.6.0%2B1.21.11.jar) · [Official Discord server](https://discord.gg/KUkHRTR3X4) · [Releases](https://github.com/unitys6/Unity-client-Public/releases) · [Source](unity-utility/src/) · [Installation and module guide](unity-utility/README.md) · [Changelog](unity-utility/CHANGELOG.md) · [License](LICENSE)
 
 ## What you can do
 
