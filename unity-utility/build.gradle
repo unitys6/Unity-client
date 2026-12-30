@@ -1,0 +1,100 @@
+plugins {
+    // The version comes from the root project, which puts Loom on the build's classpath.
+    id 'fabric-loom'
+}
+
+version = "${project.unity_version}+${project.minecraft_version}"
+group = 'unity'
+
+base {
+    archivesName = 'unity-client'
+}
+
+repositories {
+    mavenCentral()
+}
+
+loom {
+    accessWidenerPath = file('src/main/resources/unityutility.accesswidener')
+    mods {
+        unityutility {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+// Tests that run inside a real Minecraft client: ./gradlew :unity-utility:runClientGameTest
+fabricApi {
+    configureTests {
+        createSourceSet = true
+        modId = 'unityutility-gametest'
+        enableGameTests = false
+        enableClientGameTests = true
+        eula = true
+    }
+}
+
+// A folder of its own for each run lets suites run at the same time: UNITY_SUITE=dropdown ./gradlew ... -PtestDir=dropdown
+if (project.hasProperty('testDir')) {
+    loom.runs.named('clientGameTest') { runDir = "build/run/clientGameTest-${project.property('testDir')}" }
+}
+// Swapping every buried block takes the server longer than the test framework waits for its packets.
+if (System.getenv('UNITY_SUITE') in ['guard', 'shown', 'pearl', 'fly', 'dig', 'leave']) {
+    loom.runs.named('clientGameTest') { vmArg '-Dfabric.client.gametest.disableNetworkSynchronizer=true' }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+
+    // Nested in the jar, so an instance needs nothing else installed.
+    for (String module : [
+            'fabric-api-base',
+            'fabric-key-binding-api-v1',
+            'fabric-lifecycle-events-v1',
+            'fabric-rendering-v1',
+            'fabric-resource-loader-v1',
+            // Opens private parts of Minecraft that the code compiles against. Without it only the development setup works.
+            'fabric-transitive-access-wideners-v1',
+    ]) {
+        def dependency = fabricApi.module(module, project.fabric_api_version)
+        modImplementation dependency
+        include dependency
+    }
+    modGametestImplementation fabricApi.module('fabric-client-gametest-api-v1', project.fabric_api_version)
+
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.11.4'
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') {
+        expand 'version': project.version
+    }
+}
+
+test {
+    useJUnitPlatform()
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = 21
+    it.options.encoding = 'UTF-8'
+    it.options.compilerArgs += ['-Xlint:deprecation', '-Xlint:unchecked', '-Xlint:removal']
+}
+
+// The finished jar as a player would run it: ./gradlew :unity-utility:prodClient -Pworld="New World"
+tasks.register('prodClient', net.fabricmc.loom.task.prod.ClientProductionRunTask) {
+    runDir = layout.buildDirectory.dir('run/prod')
+    // More mods to run beside it, such as -Pwith=../build/libs/other.jar
+    if (project.hasProperty('with')) mods.from(project.property('with').toString().split(',').collect { file(it) })
+    programArgs.addAll(['--width', '1280', '--height', '720'])
+    if (project.hasProperty('world')) programArgs.addAll(['--quickPlaySingleplayer', project.property('world')])
+}
+
+// Keep the distribution terms with the installed mod.
+tasks.named('jar') {
+    from(rootProject.file('LICENSE'))
+}

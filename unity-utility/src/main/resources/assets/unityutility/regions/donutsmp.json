@@ -1,0 +1,54 @@
+{
+  "about": "Which part of the world belongs to which region of the server. Read off screenshots of the game's own numbers, so it can be out of date: put a corrected copy in config/unityutility/regions/ to replace it.",
+  "name": "Donut SMP",
+  "servers": [
+    "donutsmp.net"
+  ],
+  "dimension": "minecraft:overworld",
+  "west": -225000,
+  "north": -225000,
+  "cell": 50000,
+  "groups": {
+    "oce": {
+      "name": "Oceania",
+      "color": "#E0650F",
+      "zone": "Australia/Sydney"
+    },
+    "asia": {
+      "name": "Asia",
+      "color": "#D9930D",
+      "zone": "Asia/Singapore"
+    },
+    "naw": {
+      "name": "NA West",
+      "color": "#1D5FC4",
+      "zone": "America/Los_Angeles"
+    },
+    "nae": {
+      "name": "NA East",
+      "color": "#2C86D3",
+      "zone": "America/New_York"
+    },
+    "euw": {
+      "name": "EU West",
+      "color": "#12905A",
+      "zone": "Europe/London"
+    },
+    "euc": {
+      "name": "EU Central",
+      "color": "#6C9B1C",
+      "zone": "Europe/Berlin"
+    }
+  },
+  "rows": [
+    "82:oce 100:naw 101:naw 102:naw 103:nae 104:nae 105:nae 106:nae 91:nae",
+    "83:oce 44:naw 75:naw 42:naw 41:nae 40:nae 39:nae 38:nae 92:nae",
+    "84:oce 45:naw 14:naw 13:naw 12:nae 11:nae 10:nae 37:nae 93:nae",
+    "85:oce 46:oce 74:oce 3:naw 2:nae 1:nae 25:nae 36:nae 94:nae",
+    "86:asia 47:asia 72:asia 71:asia 5:nae 4:nae 24:nae 35:nae 95:nae",
+    "87:asia 51:euw 17:euw 9:euc 8:euc 7:euc 23:euc 34:euc 96:nae",
+    "88:asia 54:euw 18:euw 61:euc 62:euc 21:euc 22:euc 33:euc 97:euc",
+    "89:euc 26:euw 27:euc 28:euc 29:euc 30:euc 59:euc 32:euc 98:euc",
+    "90:euc 107:euw 108:euw 109:euw 110:euw 111:euw 112:euw 113:euw 99:euc"
+  ]
+}

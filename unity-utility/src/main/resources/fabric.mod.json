@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "unityutility",
+  "version": "${version}",
+  "name": "Unity Client",
+  "description": "World intelligence, player observation, anarchy tools and a customisable HUD.",
+  "authors": ["Unity"],
+  "license": "GPL-3.0-only",
+  "icon": "assets/unityutility/icon.png",
+  "environment": "client",
+  "entrypoints": { "client": ["unity.UnityClient"] },
+  "mixins": ["unityutility.mixins.json"],
+  "accessWidener": "unityutility.accesswidener",
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "1.21.11",
+    "java": ">=21"
+  }
+}

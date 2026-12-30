@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "unityutility-gametest",
+  "version": "1",
+  "name": "Unity Client tests",
+  "environment": "client",
+  "entrypoints": { "fabric-client-gametest": ["unity.test.UnityGameTest"] },
+  "mixins": ["unityutility-gametest.mixins.json"],
+  "depends": { "unityutility": "*" }
+}

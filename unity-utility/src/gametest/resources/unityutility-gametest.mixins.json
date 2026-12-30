@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "package": "unity.test.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["ChunkHolderMixin", "PlayerChunkSenderMixin"],
+  "client": ["OtherHudMixin", "OtherModMixin", "SeenAtlasMixin", "SeenMixin"],
+  "injectors": { "defaultRequire": 1 }
+}
