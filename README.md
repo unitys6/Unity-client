@@ -8,7 +8,7 @@ Maintained by [@unitys6](https://github.com/unitys6)
 
 A Fabric mod for **Minecraft Java Edition 1.21.11** built with **Java 21**. Press **Right Shift** to open the ClickGUI.
 
-[Download JAR](https://github.com/unitys6/Unity-client/releases/download/v2.6.0/unity-client-2.6.0%2B1.21.11.jar) · [Official Discord server](https://discord.gg/KUkHRTR3X4) · [Releases](https://github.com/unitys6/Unity-client/releases) · [Source](unity-utility/src/) · [Installation and module guide](unity-utility/README.md) · [Changelog](unity-utility/CHANGELOG.md) · [License](LICENSE)
+[Download JAR](https://github.com/unitys6/Unity-client/releases/download/v2.6.1-beta.3/unity-client-2.6.1-beta.3%2B1.21.11.jar) · [Official Discord server](https://discord.gg/KUkHRTR3X4) · [Releases](https://github.com/unitys6/Unity-client/releases) · [Source](unity-utility/src/) · [Installation and module guide](unity-utility/README.md) · [Changelog](unity-utility/CHANGELOG.md) · [License](LICENSE)
 
 ## What you can do
 
@@ -20,7 +20,11 @@ Use Unity only where server rules allow its features.
 
 ## Installation
 
-Install [Fabric Loader](https://fabricmc.net/use/) 0.18 or newer for Minecraft 1.21.11. Download the Unity Client 2.6.0 JAR from Releases, place it in your Minecraft profile’s `mods` folder, and launch the Fabric profile with Java 21.
+**Cloud configs** · Right Shift → Configs → Online. Preview Performance, Equipment or Quiet HUD before applying. These presets are download-only.
+
+Remove the previous Unity JAR before updating.
+
+Install [Fabric Loader](https://fabricmc.net/use/) 0.18 or newer for Minecraft 1.21.11. Download the Unity Client 2.6.1-beta.3 JAR from Releases, place it in your Minecraft profile’s `mods` folder, and launch the Fabric profile with Java 21.
 
 ## Screenshots
 

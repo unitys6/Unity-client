@@ -1,5 +1,24 @@
 # Changelog
 
+## 2.6.1-beta.3
+
+### Cloud configs
+Press Right Shift and open **Configs → Online**. Pick a preset, review the changes and press **Apply**. Use **Go back** to undo.
+
+- **Performance** shows FPS and ping.
+- **Equipment** shows armor and active effects.
+- **Quiet HUD** hides all four widgets.
+
+These are read-only presets. Unity doesn't upload your configs or Minecraft username.
+
+### World tools
+- **Ore Sim** predicts original ore locations using Seed Compare and a full world seed. Use it where permitted. Mined blocks and custom terrain can differ.
+- **Legacy** is experimental. It approximates 1.20.1 ore placement on 1.21.11 terrain.
+
+### Updating
+Replace the previous Unity JAR in your mods folder. Use Minecraft 1.21.11, Fabric Loader 0.18 or newer and Java 21.
+
+
 ## 2.6.0
 
 Removed Anti-Cheat Lab, its test scenarios and its progress overlay.

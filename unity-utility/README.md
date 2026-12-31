@@ -8,7 +8,7 @@ This is a separate mod from Donut Util, with its own jar. ESP and similar featur
 ## Install
 
 1. Install [Fabric Loader](https://fabricmc.net/use/) 0.18 or newer for Minecraft 1.21.11. It needs Java 21, which Minecraft's launcher already includes.
-2. Put `unity-client-2.6.1-beta.1+1.21.11.jar` in your `mods` folder. The Fabric API parts it needs are built in.
+2. Put `unity-client-2.6.1-beta.3+1.21.11.jar` in your `mods` folder. The Fabric API parts it needs are built in.
 
 ## The window
 
