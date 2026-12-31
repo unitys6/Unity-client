@@ -37,7 +37,7 @@ import unity.gui.themes.Theme;
  * Builds whole bases from a design. This is only the switch and what's around it: the choice of a design, its place in
  * the world, the settings, and remembering it all. The building itself is done by {@link Builder}.
  */
-@ModuleInfo(id = "base-builder", name = "Base Builder", category = Category.PLAYER, icon = "hammer", since = "2.6", description = "Builds a base from a design or a schematic by itself, with your own keys, mouse and camera. Choose the design on the Builder page.")
+@ModuleInfo(id = "base-builder", name = "Base Builder", category = Category.PLAYER, icon = "hammer", since = "2.6", description = "Auto Build (Untested) controls movement, camera and block placement. Movement can look unnatural. Preview designs on the Builder page.")
 public final class BaseBuilder extends Module {
     /** So many outlines at most, and so far around you. */
     private static final int OUTLINES = 700, AROUND = 24;

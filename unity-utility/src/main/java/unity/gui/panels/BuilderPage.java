@@ -205,7 +205,7 @@ public final class BuilderPage extends Page {
             }
             at += 26;
         } else {
-            String go = building ? "Pause" : b.placed() > 0 || b.progress().done() > 0 ? "Resume" : "Start";
+            String go = building ? "Pause" : b.placed() > 0 || b.progress().done() > 0 ? "Resume (Untested)" : "Start (Untested)";
             if (ui.button("builder/go", go, ix, at, iw, 20, Theme.accent())) {
                 if (building) b.pause("Paused");
                 else {

@@ -12,7 +12,7 @@ A Fabric mod for **Minecraft Java Edition 1.21.11** built with **Java 21**. Pres
 
 ## What you can do
 
-- Choose a starter design or import a schematic in **Base Builder**. Preview placement and track progress as the build goes up.
+- Choose a starter design or import a schematic in **Base Builder**. Preview placement and track progress. **Auto Build (Untested)** may move unnaturally.
 - See recent sounds and follow movement paths with **Sound Debug**.
 - Arrange the HUD, switch between two ClickGUI layouts, and share settings offline with a **UNITY-** code.
 

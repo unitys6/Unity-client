@@ -257,9 +257,9 @@ Moves a totem from your inventory to your offhand whenever it's missing there. W
 
 ### Base Builder
 
-Open the menu, go to **Builder**, choose a design, look at the ground where it should stand and press *Put it here*. Move and turn the outline until it's right, then press *Start*. It needs the blocks in your inventory; the page lists them. A few dirt or cobblestone on top let it reach what's too high.
+Open the menu, go to **Builder**, choose a design, look at the ground where it should stand and press *Put it here*. Move and turn the outline until it's right, then press *Start (Untested)*. It needs the blocks in your inventory; the page lists them. A few dirt or cobblestone on top let it reach what's too high.
 
-- It uses your keys, your mouse buttons and your camera, and nothing else. What you couldn't place by hand, it can't either. Press a movement key and you're in charge again.
+- **Auto Build (Untested)** controls movement, camera and block placement. Movement can look unnatural. Press a movement key and you're in charge again.
 - `.litematic`, `.schem` (WorldEdit) and `.nbt` files go into `config/unityutility/schematics`, or drop them onto the window. The old `.schematic` format isn't read.
 - Have a pickaxe with you. Where a design is closed all around, it takes two blocks out of the wall to get outside, and puts them back. By hand they'd be lost, and it would ask you for two more.
 - Water, lava, and blocks that only exist in creative are left for you. The page says how many.
